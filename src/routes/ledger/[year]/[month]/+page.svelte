@@ -8,7 +8,7 @@ import { toaster } from '#lib/utils.ts';
 import LedgerItems from './LedgerItems.svelte';
 
 const { data }: PageProps = $props();
-let saving = $state(true);
+let saving = $state(false);
 let ledgerState = $state(data.ledger);
 
 let totalIncome = $derived(ledgerState.Credits.reduce((prev, cur) => prev + cur.Amount, 0));
