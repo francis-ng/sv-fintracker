@@ -14,15 +14,15 @@ function closePad() {padRef?.close()};
 
 <section class="flex flex-col gap-2">
   {#each items as item, i (i)}
-    <div class="flex gap-2">
-      <input class="input flex-1" type="text" placeholder="Item" bind:value={item.Label} />
-      <input class="input max-w-32" type="number" placeholder="Item" bind:value={item.Amount} />
-      <button type="button" class="btn preset-tonal" aria-label="Input"
+    <div class="grid grid-cols-[auto_2.5rem_2.5rem] md:flex gap-2">
+      <input class="input order-1 md:flex-1" type="text" placeholder="Item" bind:value={item.Label} />
+      <input class="input order-4 md:order-2 md:max-w-32" type="number" placeholder="Item" bind:value={item.Amount} />
+      <button type="button" class="btn preset-tonal order-2 row-span-2 md:order-3 md:w-auto" aria-label="Input"
         onclick={() => {clicked=i; showPad()}}
       >
         <Calculator width="16" height="16" />
       </button>
-      <button type="button" class="btn preset-tonal-error" aria-label="Delete"
+      <button type="button" class="btn preset-tonal-error order-3 row-span-2 md:order-4 md:w-auto" aria-label="Delete"
         onclick={() => {items.splice(i, 1)}}
       >
         <Trash width="16" height="16" />

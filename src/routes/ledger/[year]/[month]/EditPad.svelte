@@ -30,7 +30,7 @@ function apply(sign: 1 | -1) {
 }
 </script>
 
-<dialog bind:this={ref} closedby="any" class="dialog preset-filled-surface-100-900 animate-dialog">
+<dialog bind:this={ref} closedby="any" class="dialog preset-filled-surface-100-900 animate-dialog w-full md:w-sm">
   <article>
     <aside class="flex flex-col gap-2">
       <div class="text-slate-300">{value.Label}</div>
