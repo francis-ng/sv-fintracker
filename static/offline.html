@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#091224" />
+		<title>Offline · SV Fintracker</title>
+		<style>
+			/* Mirrors the wintry theme's light/dark page background and text colour. */
+			:root {
+				color-scheme: light dark;
+				--background: #ffffff;
+				--foreground: #091224;
+			}
+
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--background: #091224;
+					--foreground: #f7f7f7;
+				}
+			}
+
+			body {
+				margin: 0;
+				min-height: 100vh;
+				min-height: 100dvh;
+				display: grid;
+				place-content: center;
+				justify-items: center;
+				gap: 0.5rem;
+				padding: 1rem;
+				text-align: center;
+				font-family: system-ui, sans-serif;
+				background: var(--background);
+				color: var(--foreground);
+			}
+
+			h1 {
+				margin: 0;
+				font-size: 1.875rem;
+				line-height: 1.2;
+			}
+
+			p {
+				margin: 0;
+				opacity: 0.8;
+			}
+
+			button {
+				margin-top: 0.5rem;
+				padding: 0.5rem 1rem;
+				border: 1px solid currentColor;
+				border-radius: 0.25rem;
+				background: transparent;
+				color: inherit;
+				font: inherit;
+				cursor: pointer;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>You're offline</h1>
+		<p>SV Fintracker needs a connection to load your ledger.</p>
+		<button type="button">Retry</button>
+		<script>
+			const retry = () => location.reload();
+			document.querySelector('button').addEventListener('click', retry);
+			addEventListener('online', retry);
+		</script>
+	</body>
+</html>
