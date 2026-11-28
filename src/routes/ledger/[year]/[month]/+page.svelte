@@ -1,6 +1,7 @@
 <script lang="ts">
 import type { PageProps } from './$types';
 import Back from '@iconify-svelte/lucide/chevron-left';
+import Plus from '@iconify-svelte/lucide/plus';
 import Save from '@iconify-svelte/lucide/cloud-upload';
 import { Progress, Tabs, Toast } from '@skeletonlabs/skeleton-svelte';
 import { monthName } from '#lib/dates.ts';
@@ -66,8 +67,14 @@ async function save() {
         <Tabs.Trigger class="flex-1" value="credit">Income</Tabs.Trigger>
         <Tabs.Indicator />
       </Tabs.List>
-      <Tabs.Content value="debit"><LedgerItems bind:items={ledgerState.Debits} /></Tabs.Content>
-      <Tabs.Content value="credit"><LedgerItems bind:items={ledgerState.Credits} /></Tabs.Content>
+      <Tabs.Content value="debit">
+        <LedgerItems bind:items={ledgerState.Debits} />
+        <button class="btn preset-filled-surface-100-900 h-10 w-full mt-2" aria-label="Add" onclick={() => ledgerState.Debits.push({ Label: '', Amount: 0 })}><Plus width="18" height="18" /></button>
+      </Tabs.Content>
+      <Tabs.Content value="credit">
+        <LedgerItems bind:items={ledgerState.Credits} />
+        <button class="btn preset-filled-surface-100-900 h-10 w-full mt-2" aria-label="Add" onclick={() => ledgerState.Credits.push({ Label: '', Amount: 0 })}><Plus width="18" height="18" /></button>
+      </Tabs.Content>
     </Tabs>
   </main>
   <footer class="flex flex-col gap-2 place-items-end">
