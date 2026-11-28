@@ -26,6 +26,7 @@ function press(key: string) {
 
 function apply(sign: 1 | -1) {
   value.Amount = round2(parsedEntry * sign + value.Amount);
+  typed = '';
   close();
 }
 </script>
