@@ -1,3 +1,9 @@
 onlyBuiltDependencies:
   - esbuild
 engineStrict: true
+overrides:
+  # shortcut: node-pre-gyp (@vercel/nft) still calls tar v7's stream API, which tar 8 removed;
+  # nft only imports it for static analysis so extraction never runs here. Revisit if a dep
+  # starts using `node-pre-gyp install` to unpack native binaries.
+  tar: ^8.0.2
+  "postcss-selector-parser@6.0.10": ^6.1.5
